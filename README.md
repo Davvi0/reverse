@@ -1,22 +1,37 @@
-# React + Vite
+# REVERSE — jogo de áudio invertido
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Jogo em que um participante grava uma frase, o áudio é invertido e os outros tentam imitar o que ouviram. Pode ser jogado no mesmo aparelho ou online, cada um no seu.
 
-Currently, two official plugins are available:
+**Jogar:** https://davvi0.github.io/reverse/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Modo local e modo online com salas por código
+- Até 8 jogadores, com lobby e atualização em tempo real
+- Gravação pelo microfone e reprodução do áudio invertido
+- Partidas de 3, 5 ou 8 rodadas, com votação e placar
+- Reações ao vivo e tela com os melhores momentos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the Oxlint configuration
+React, Vite, Tailwind CSS e Supabase (autenticação anônima, PostgreSQL com RLS, Realtime e Storage).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Como rodar localmente
 
-## Verificação do competitivo
+1. Instale as dependências:
 
-Execute `npm ci`, `npm run build` e `npm test`. Os testes de navegador usam o Microsoft Edge instalado e iniciam o Vite na porta 5174 quando necessário.
+```
+npm install
+```
 
-A regressão verifica o conteúdo do Blob entregue ao player nas rodadas 1, 3, 5 e 7 e a referência original nas avaliações em dupla. As respostas do Supabase são simuladas; o teste não cria salas nem grava dados reais e não substitui uma partida com dois dispositivos. Também captura a tela inicial e a votação em larguras de 390 e 1280 pixels, em `test-results/`.
+2. No Supabase, ative o login anônimo (Authentication → Sign In / Providers) e execute no SQL Editor, nesta ordem, os arquivos da pasta `supabase/`: `schema.sql`, `ETAPA-2-ONLINE.sql`, `ETAPA-3-COMPETITIVO.sql`, `ETAPA-4-VOTOS-RODADAS.sql` e `ETAPA-5-AVALIACAO-INVERTIDA.sql`.
+
+3. Copie `.env.example` para `.env` e preencha a URL e a chave pública do seu projeto. Nunca use a chave `service_role` no frontend.
+
+4. Inicie:
+
+```
+npm run dev
+```
+
+Abra o endereço mostrado no terminal. O microfone precisa de `localhost` ou HTTPS.
